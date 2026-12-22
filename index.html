@@ -87,6 +87,9 @@
     gap:20px;
     align-items:start;
   }
+  .layout-wide-preview{
+    grid-template-columns:minmax(0, 1fr) minmax(0, 1.5fr);
+  }
   @media (max-width: 900px){
     .layout{grid-template-columns:1fr;}
   }
@@ -904,6 +907,43 @@
           </svg>
         </div>
       </div>
+      <div class="home-tile" id="go-to-gantt-btn" role="button" tabindex="0">
+        <div class="home-tile-title" data-i18n="gtTitle">Diagramme de Gantt</div>
+        <div class="home-tile-preview">
+          <svg viewBox="0 0 260 130" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="260" height="130" fill="url(#home-tile-grid)" />
+            <line x1="70" y1="12" x2="70" y2="118" stroke="#8a929a" stroke-width="1.4"/>
+            <rect x="16" y="22" width="44" height="6" rx="3" fill="#b8c0c8"/>
+            <rect x="16" y="46" width="36" height="6" rx="3" fill="#b8c0c8"/>
+            <rect x="16" y="70" width="46" height="6" rx="3" fill="#b8c0c8"/>
+            <rect x="16" y="94" width="32" height="6" rx="3" fill="#b8c0c8"/>
+            <path d="M 128 25 H 134 V 49 H 140" fill="none" stroke="#8a929a" stroke-width="1.6"/>
+            <path d="M 180 49 H 186 V 73 H 192" fill="none" stroke="#8a929a" stroke-width="1.6"/>
+            <path d="M 236 73 H 242 V 90" fill="none" stroke="#8a929a" stroke-width="1.6"/>
+            <rect x="78" y="18" width="50" height="14" rx="3" fill="#DCEBFB" stroke="#2E6DA4" stroke-width="1.8"/>
+            <rect x="140" y="42" width="40" height="14" rx="3" fill="#DFF5E1" stroke="#2E8B57" stroke-width="1.8"/>
+            <rect x="192" y="66" width="44" height="14" rx="3" fill="#FDECD8" stroke="#C1710A" stroke-width="1.8"/>
+            <path d="M 242 90 L 249 97 L 242 104 L 235 97 Z" fill="#6A4C9C" stroke="#6A4C9C" stroke-width="1.4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="home-tile" id="go-to-cycle-v-btn" role="button" tabindex="0">
+        <div class="home-tile-title" data-i18n="vcTitle">Cycle en V</div>
+        <div class="home-tile-preview">
+          <svg viewBox="0 0 260 130" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="260" height="130" fill="url(#home-tile-grid)" />
+            <path d="M 48 30 L 62 46 M 80 60 L 94 76 M 112 90 L 122 104 M 138 104 L 148 90 M 166 76 L 180 60 M 198 46 L 212 30" fill="none" stroke="#8a929a" stroke-width="2"/>
+            <path d="M 60 23 H 200 M 92 53 H 168 M 124 83 H 136" fill="none" stroke="#8a929a" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <rect x="16" y="14" width="44" height="18" rx="4" fill="#DCEBFB" stroke="#2E6DA4" stroke-width="1.8"/>
+            <rect x="48" y="44" width="44" height="18" rx="4" fill="#DFF5E1" stroke="#2E8B57" stroke-width="1.8"/>
+            <rect x="80" y="74" width="44" height="18" rx="4" fill="#ECE4F7" stroke="#6A4C9C" stroke-width="1.8"/>
+            <rect x="200" y="14" width="44" height="18" rx="4" fill="#DCEBFB" stroke="#2E6DA4" stroke-width="1.8"/>
+            <rect x="168" y="44" width="44" height="18" rx="4" fill="#DFF5E1" stroke="#2E8B57" stroke-width="1.8"/>
+            <rect x="136" y="74" width="44" height="18" rx="4" fill="#ECE4F7" stroke="#6A4C9C" stroke-width="1.8"/>
+            <rect x="108" y="104" width="44" height="18" rx="4" fill="#FFF1C2" stroke="#B7950B" stroke-width="1.8"/>
+          </svg>
+        </div>
+      </div>
     </div>
 
     <p style="margin-top:56px; font-size:13px;">
@@ -940,6 +980,22 @@
     <h1 data-i18n="cvTitle" style="font-size:28px; text-align:center; margin-bottom:36px;">Cycle de vie</h1>
     <div id="cv-list-view-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:18px; justify-content:center;"></div>
     <input type="file" id="cv-import-project-file" accept=".json" style="display:none;">
+  </div>
+</div>
+
+<div id="gt-list-view" style="display:none;">
+  <div style="max-width:900px; margin:8vh auto 0;">
+    <h1 data-i18n="gtTitle" style="font-size:28px; text-align:center; margin-bottom:36px;">Diagramme de Gantt</h1>
+    <div id="gt-list-view-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:18px; justify-content:center;"></div>
+    <input type="file" id="gt-import-project-file" accept=".json" style="display:none;">
+  </div>
+</div>
+
+<div id="vc-list-view" style="display:none;">
+  <div style="max-width:900px; margin:8vh auto 0;">
+    <h1 data-i18n="vcTitle" style="font-size:28px; text-align:center; margin-bottom:36px;">Cycle en V</h1>
+    <div id="vc-list-view-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:18px; justify-content:center;"></div>
+    <input type="file" id="vc-import-project-file" accept=".json" style="display:none;">
   </div>
 </div>
 
@@ -1818,6 +1874,136 @@
 </div>
 </div>
 
+<div id="gt-app-view" style="display:none;">
+<h1 data-i18n="gtTitle">Diagramme de Gantt</h1>
+<p class="sub" data-i18n="gtSubtitle">Planifie les tâches du projet : date de début, durée et enchaînements.</p>
+
+<div class="layout" style="grid-template-columns:1fr;">
+
+  <div class="panel">
+    <div class="params" style="grid-template-columns:minmax(0, 420px) auto; align-items:end; margin-bottom:14px;">
+      <div>
+        <label for="gt-project-title" data-i18n="gtProjectTitleLabel">Titre du projet</label>
+        <input type="text" id="gt-project-title" data-i18n-placeholder="gtProjectTitlePlaceholder" placeholder="ex. Projet robot suiveur de ligne">
+      </div>
+      <div class="row-actions">
+        <button class="btn primary" id="gt-save-project-btn" data-i18n="saveBtn">Enregistrer</button>
+      </div>
+    </div>
+
+    <h2 data-i18n="gtTasksTitle">Tâches</h2>
+    <p class="sub" style="margin-top:0;" data-i18n="gtTasksHelp">Une tâche qui suit une autre commence le jour où celle-ci se termine. Durée 0 = jalon (losange). Glisse la poignée pour réordonner les lignes.</p>
+    <div style="overflow-x:auto;">
+    <table id="gt-tasks-table">
+      <thead>
+        <tr>
+          <th class="drag-col"></th>
+          <th style="width:36px;">#</th>
+          <th data-i18n="gtColTask">Tâche</th>
+          <th style="width:150px;" data-i18n="gtColStart">Début</th>
+          <th style="width:96px;" data-i18n="gtColDuration">Durée (jours)</th>
+          <th style="width:190px;" data-i18n="gtColAfter">Après la tâche</th>
+          <th style="width:40px;"></th>
+        </tr>
+      </thead>
+      <tbody id="gt-tasks-body"></tbody>
+    </table>
+    </div>
+    <div class="row-actions" style="margin:10px 0 4px;">
+      <button class="btn" id="gt-add-task" data-i18n="gtAddTask">+ Ajouter une tâche</button>
+      <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-left:8px;">
+        <input type="checkbox" id="gt-show-today" style="width:auto;">
+        <span data-i18n="gtShowToday">Afficher la date du jour</span>
+      </label>
+    </div>
+    <div id="gt-tasks-hint" style="font-size:12px; color:var(--muted); min-height:16px;"></div>
+  </div>
+
+  <div class="panel">
+    <h2 data-i18n="previewTitle">Aperçu</h2>
+    <div id="gt-preview-svg-wrap" style="border:1px solid var(--line); border-radius:8px; background:#ffffff; padding:10px; overflow:auto; min-height:200px; display:flex; justify-content:center; align-items:flex-start;"></div>
+    <div class="out-actions">
+      <button class="btn" id="gt-download-btn" data-i18n="bacDlJpeg">Télécharger en JPEG</button>
+      <button class="btn" id="gt-download-png-btn" data-i18n="bacDlPng">Télécharger détouré (PNG)</button>
+      <button class="btn" id="gt-download-pdf-btn" data-i18n="bacDlPdf">Télécharger en PDF</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div id="vc-app-view" style="display:none;">
+<h1 data-i18n="vcTitle">Cycle en V</h1>
+<p class="sub" data-i18n="vcSubtitle">Chaque étape de conception, à gauche, est vérifiée par une étape de test, à droite, au même niveau.</p>
+
+<div class="layout layout-wide-preview">
+
+  <div class="panel">
+    <div class="params" style="grid-template-columns:1fr; margin-bottom:14px;">
+      <div>
+        <label for="vc-project-title" data-i18n="gtProjectTitleLabel">Titre du projet</label>
+        <input type="text" id="vc-project-title" data-i18n-placeholder="gtProjectTitlePlaceholder" placeholder="ex. Projet robot suiveur de ligne">
+      </div>
+    </div>
+    <div class="row-actions" style="margin-bottom:14px;">
+      <button class="btn primary" id="vc-save-project-btn" data-i18n="saveBtn">Enregistrer</button>
+    </div>
+
+    <h2 data-i18n="vcLevelsTitle">Étapes</h2>
+    <p class="sub" style="margin-top:0;" data-i18n="vcLevelsHelp">Une ligne par niveau, du plus haut (besoin) au plus bas. Glisse la poignée pour réordonner.</p>
+    <table id="vc-levels-table">
+      <thead>
+        <tr>
+          <th class="drag-col"></th>
+          <th style="width:36px;">#</th>
+          <th data-i18n="vcColLeft">Conception (descente)</th>
+          <th data-i18n="vcColRight">Tests (remontée)</th>
+          <th style="width:40px;"></th>
+        </tr>
+      </thead>
+      <tbody id="vc-levels-body"></tbody>
+    </table>
+    <div class="row-actions" style="margin:10px 0 4px;">
+      <button class="btn" id="vc-add-level" data-i18n="vcAddLevel">+ Ajouter un niveau</button>
+      <button class="btn" id="vc-reset-levels" data-i18n="vcResetLevels">Étapes classiques</button>
+    </div>
+    <div id="vc-levels-hint" style="font-size:12px; color:var(--muted); min-height:16px;"></div>
+
+    <div class="params" style="grid-template-columns:1fr; margin:14px 0 6px;">
+      <div>
+        <label for="vc-bottom" data-i18n="vcBottomLabel">Pointe du V</label>
+        <input type="text" id="vc-bottom" data-i18n-placeholder="vcBottomPlaceholder" placeholder="ex. Réalisation">
+      </div>
+    </div>
+    <div class="params" style="grid-template-columns:1fr 1fr; margin-bottom:6px;">
+      <div>
+        <label for="vc-left-title" data-i18n="vcLeftTitleLabel">Titre de la branche gauche</label>
+        <input type="text" id="vc-left-title" data-i18n-placeholder="vcLeftTitleDefault" placeholder="Conception">
+      </div>
+      <div>
+        <label for="vc-right-title" data-i18n="vcRightTitleLabel">Titre de la branche droite</label>
+        <input type="text" id="vc-right-title" data-i18n-placeholder="vcRightTitleDefault" placeholder="Tests et validation">
+      </div>
+    </div>
+    <label style="display:flex; align-items:center; gap:8px; margin:10px 0 6px; cursor:pointer;">
+      <input type="checkbox" id="vc-links" style="width:auto;">
+      <span data-i18n="vcLinks">Relier chaque étape à son test (pointillés)</span>
+    </label>
+  </div>
+
+  <div class="panel">
+    <h2 data-i18n="previewTitle">Aperçu</h2>
+    <div id="vc-preview-svg-wrap" style="border:1px solid var(--line); border-radius:8px; background:#ffffff; padding:10px; overflow:auto; min-height:340px; display:flex; justify-content:center; align-items:flex-start;"></div>
+    <div class="out-actions">
+      <button class="btn" id="vc-download-btn" data-i18n="bacDlJpeg">Télécharger en JPEG</button>
+      <button class="btn" id="vc-download-png-btn" data-i18n="bacDlPng">Télécharger détouré (PNG)</button>
+      <button class="btn" id="vc-download-pdf-btn" data-i18n="bacDlPdf">Télécharger en PDF</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
 <div id="confirm-modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:1000; align-items:center; justify-content:center;">
   <div class="panel" style="max-width:400px; width:90%; box-shadow:0 12px 32px rgba(0,0,0,0.35);">
     <h2 style="margin-top:0;" data-i18n="confirmTitle">Confirmer</h2>
@@ -2342,6 +2528,63 @@ const translations = {
     cvStage4: 'Utilisation',
     cvStage5: 'Fin de vie',
     newCvBtn: 'Nouveau cycle de vie',
+    gtTitle: 'Diagramme de Gantt',
+    gtSubtitle: 'Planifie les tâches du projet : date de début, durée et enchaînements.',
+    gtProjectTitleLabel: 'Titre du projet',
+    gtProjectTitlePlaceholder: 'ex. Projet robot suiveur de ligne',
+    gtTasksTitle: 'Tâches',
+    gtTasksHelp: 'Une tâche qui suit une autre commence le jour où celle-ci se termine. Durée 0 = jalon (losange). Glisse la poignée pour réordonner les lignes.',
+    gtColTask: 'Tâche',
+    gtColStart: 'Début',
+    gtColDuration: 'Durée (jours)',
+    gtColAfter: 'Après la tâche',
+    gtAfterNone: '— (date libre)',
+    gtTaskPlaceholder: 'ex. Conception',
+    gtTaskDefault: 'Tâche {n}',
+    gtAddTask: '+ Ajouter une tâche',
+    gtShowToday: 'Afficher la date du jour',
+    gtToday: 'Aujourd\'hui',
+    gtDaysShort: '{n} j',
+    gtLabelHeader: 'Tâches',
+    gtMaxTasks: 'Maximum 40 tâches.',
+    gtMinTasks: 'Il faut au moins une tâche.',
+    gtTask1: 'Analyse du besoin',
+    gtTask2: 'Recherche de solutions',
+    gtTask3: 'Conception',
+    gtTask4: 'Fabrication',
+    gtTask5: 'Essais et mise au point',
+    gtTask6: 'Présentation du projet',
+    newGtBtn: 'Nouveau diagramme de Gantt',
+    vcTitle: 'Cycle en V',
+    vcSubtitle: 'Chaque étape de conception, à gauche, est vérifiée par une étape de test, à droite, au même niveau.',
+    vcLevelsTitle: 'Étapes',
+    vcLevelsHelp: 'Une ligne par niveau, du plus haut (besoin) au plus bas. Glisse la poignée pour réordonner.',
+    vcColLeft: 'Conception (descente)',
+    vcColRight: 'Tests (remontée)',
+    vcLeftPlaceholder: 'ex. Conception détaillée',
+    vcRightPlaceholder: 'ex. Tests unitaires',
+    vcAddLevel: '+ Ajouter un niveau',
+    vcResetLevels: 'Étapes classiques',
+    vcConfirmResetLevels: 'Remplacer les étapes actuelles par les étapes classiques du cycle en V ?',
+    vcMaxLevels: 'Maximum 6 niveaux pour garder un schéma lisible.',
+    vcMinLevels: 'Il faut au moins un niveau.',
+    vcBottomLabel: 'Pointe du V',
+    vcBottomPlaceholder: 'ex. Réalisation',
+    vcLeftTitleLabel: 'Titre de la branche gauche',
+    vcRightTitleLabel: 'Titre de la branche droite',
+    vcLeftTitleDefault: 'Conception',
+    vcRightTitleDefault: 'Tests et validation',
+    vcLinks: 'Relier chaque étape à son test (pointillés)',
+    vcLeft1: 'Expression du besoin',
+    vcLeft2: 'Spécifications',
+    vcLeft3: 'Conception générale',
+    vcLeft4: 'Conception détaillée',
+    vcRight1: 'Recette',
+    vcRight2: 'Tests de validation',
+    vcRight3: 'Tests d\'intégration',
+    vcRight4: 'Tests unitaires',
+    vcBottomDefault: 'Réalisation',
+    newVcBtn: 'Nouveau cycle en V',
     appTitle: 'MecaBench',
     homeBtn: 'Accueil',
     clLoginBtn: 'Se connecter',
@@ -2877,6 +3120,63 @@ const translations = {
     cvStage4: 'Use',
     cvStage5: 'End of life',
     newCvBtn: 'New life cycle',
+    gtTitle: 'Gantt chart',
+    gtSubtitle: 'Plan the project\'s tasks: start date, duration and sequence.',
+    gtProjectTitleLabel: 'Project title',
+    gtProjectTitlePlaceholder: 'e.g. Line-following robot project',
+    gtTasksTitle: 'Tasks',
+    gtTasksHelp: 'A task that follows another starts on the day that one ends. Duration 0 = milestone (diamond). Drag the handle to reorder the rows.',
+    gtColTask: 'Task',
+    gtColStart: 'Start',
+    gtColDuration: 'Duration (days)',
+    gtColAfter: 'After task',
+    gtAfterNone: '— (own date)',
+    gtTaskPlaceholder: 'e.g. Design',
+    gtTaskDefault: 'Task {n}',
+    gtAddTask: '+ Add a task',
+    gtShowToday: 'Show today\'s date',
+    gtToday: 'Today',
+    gtDaysShort: '{n} d',
+    gtLabelHeader: 'Tasks',
+    gtMaxTasks: 'Maximum 40 tasks.',
+    gtMinTasks: 'At least one task is needed.',
+    gtTask1: 'Needs analysis',
+    gtTask2: 'Research solutions',
+    gtTask3: 'Design',
+    gtTask4: 'Manufacturing',
+    gtTask5: 'Testing and tuning',
+    gtTask6: 'Project presentation',
+    newGtBtn: 'New Gantt chart',
+    vcTitle: 'V-model',
+    vcSubtitle: 'Each design stage, on the left, is checked by a test stage, on the right, at the same level.',
+    vcLevelsTitle: 'Stages',
+    vcLevelsHelp: 'One row per level, from the top (needs) down. Drag the handle to reorder.',
+    vcColLeft: 'Design (down)',
+    vcColRight: 'Tests (up)',
+    vcLeftPlaceholder: 'e.g. Detailed design',
+    vcRightPlaceholder: 'e.g. Unit testing',
+    vcAddLevel: '+ Add a level',
+    vcResetLevels: 'Classic stages',
+    vcConfirmResetLevels: 'Replace the current stages with the classic V-model stages?',
+    vcMaxLevels: 'Maximum 6 levels to keep the diagram readable.',
+    vcMinLevels: 'At least one level is needed.',
+    vcBottomLabel: 'Bottom of the V',
+    vcBottomPlaceholder: 'e.g. Implementation',
+    vcLeftTitleLabel: 'Left branch title',
+    vcRightTitleLabel: 'Right branch title',
+    vcLeftTitleDefault: 'Design',
+    vcRightTitleDefault: 'Testing and validation',
+    vcLinks: 'Link each stage to its test (dotted)',
+    vcLeft1: 'Requirements',
+    vcLeft2: 'Specification',
+    vcLeft3: 'Architectural design',
+    vcLeft4: 'Detailed design',
+    vcRight1: 'Acceptance testing',
+    vcRight2: 'System testing',
+    vcRight3: 'Integration testing',
+    vcRight4: 'Unit testing',
+    vcBottomDefault: 'Implementation',
+    newVcBtn: 'New V-model',
     appTitle: 'MecaBench',
     homeBtn: 'Home',
     clLoginBtn: 'Log in',
@@ -3198,6 +3498,18 @@ function applyLanguage(lang){
   }
   if (document.getElementById('cv-app-view').style.display !== 'none'){
     renderCvAll();
+  }
+  if (document.getElementById('gt-list-view').style.display !== 'none'){
+    renderGtList();
+  }
+  if (document.getElementById('gt-app-view').style.display !== 'none'){
+    renderGtAll();
+  }
+  if (document.getElementById('vc-list-view').style.display !== 'none'){
+    renderVcList();
+  }
+  if (document.getElementById('vc-app-view').style.display !== 'none'){
+    renderVcAll();
   }
   if (document.getElementById('packs-view').style.display !== 'none'){
     renderDbTable();
@@ -6301,7 +6613,7 @@ let editingDbGroup = null;
 // Sous-groupe" button on an existing group's header, this holds that
 // group's id so the new one is nested under it instead of top-level.
 let pendingGroupParentId = null;
-let backTarget = 'home'; // where the back button goes next: 'home', 'list', 'project', 'packs', 'bacList', 'pvList', 'cvList'
+let backTarget = 'home'; // where the back button goes next: 'home', 'list', 'project', 'packs', 'bacList', 'pvList', 'cvList', 'gtList', 'vcList'
 
 // =============================================================================
 // WORKSPACE PERSISTENCE (localStorage)
@@ -8497,7 +8809,8 @@ function renderNomenclatureList(){
 //   /nomenclature/                      list of Projets
 //   /nomenclature/<projet>/             a Projet's database
 //   /nomenclature/<projet>/<produit>/   a Produit's editor ("nouveau" while unsaved)
-//   /bete-a-cornes/[<id>/]  /pieuvre/[<id>/]  /cycle-de-vie/[<id>/]  /espace/
+//   /bete-a-cornes/[<id>/]  /pieuvre/[<id>/]  /cycle-de-vie/[<id>/]
+//   /gantt/[<id>/]  /cycle-en-v/[<id>/]  /espace/
 // so the browser's Back/Forward buttons, the "← Retour" button, a refresh and
 // a shared link all land on the right screen. History stays a path from the
 // home screen: going to a screen that is already further back in it
@@ -8522,13 +8835,13 @@ let navPendingLink = null;    // a link opened before its Projet was pulled from
 function navSame(a, b){
   return a && b && a.screen === b.screen && (a.projectId || null) === (b.projectId || null)
     && (a.produitId || null) === (b.produitId || null) && (a.bacId || null) === (b.bacId || null) && (a.pvId || null) === (b.pvId || null)
-    && (a.cvId || null) === (b.cvId || null)
+    && (a.cvId || null) === (b.cvId || null) && (a.gtId || null) === (b.gtId || null) && (a.vcId || null) === (b.vcId || null)
     && (a.titleKey || null) === (b.titleKey || null);
 }
 
 function navInfo(st){
   const info = { screen: st.screen || 'home' };
-  ['projectId', 'produitId', 'bacId', 'pvId', 'cvId', 'titleKey'].forEach(k => { if (st[k]) info[k] = st[k]; });
+  ['projectId', 'produitId', 'bacId', 'pvId', 'cvId', 'gtId', 'vcId', 'titleKey'].forEach(k => { if (st[k]) info[k] = st[k]; });
   return info;
 }
 
@@ -8546,6 +8859,10 @@ function navPath(info){
     case 'pvApp': return '/pieuvre/' + (info.pvId ? seg(info.pvId) : 'nouveau') + '/';
     case 'cvList': return '/cycle-de-vie/';
     case 'cvApp': return '/cycle-de-vie/' + (info.cvId ? seg(info.cvId) : 'nouveau') + '/';
+    case 'gtList': return '/gantt/';
+    case 'gtApp': return '/gantt/' + (info.gtId ? seg(info.gtId) : 'nouveau') + '/';
+    case 'vcList': return '/cycle-en-v/';
+    case 'vcApp': return '/cycle-en-v/' + (info.vcId ? seg(info.vcId) : 'nouveau') + '/';
     case 'workspace': return '/espace/';
     default: return '/';
   }
@@ -8564,6 +8881,8 @@ function navParse(path){
     case 'bete-a-cornes': return parts[1] ? { screen: 'bacApp', bacId: id(parts[1]) } : { screen: 'bacList' };
     case 'pieuvre': return parts[1] ? { screen: 'pvApp', pvId: id(parts[1]) } : { screen: 'pvList' };
     case 'cycle-de-vie': return parts[1] ? { screen: 'cvApp', cvId: id(parts[1]) } : { screen: 'cvList' };
+    case 'gantt': return parts[1] ? { screen: 'gtApp', gtId: id(parts[1]) } : { screen: 'gtList' };
+    case 'cycle-en-v': return parts[1] ? { screen: 'vcApp', vcId: id(parts[1]) } : { screen: 'vcList' };
     case 'espace': return { screen: 'workspace' };
     default: return { screen: 'home' };
   }
@@ -8573,12 +8892,14 @@ function navParse(path){
 function navParents(info){
   const home = { screen: 'home' };
   switch (info.screen){
-    case 'list': case 'bacList': case 'pvList': case 'cvList': case 'workspace': case 'placeholder': return [home];
+    case 'list': case 'bacList': case 'pvList': case 'cvList': case 'gtList': case 'vcList': case 'workspace': case 'placeholder': return [home];
     case 'project': return [home, { screen: 'list' }];
     case 'packs': return [home, { screen: 'list' }, { screen: 'project', projectId: info.projectId }];
     case 'bacApp': return [home, { screen: 'bacList' }];
     case 'pvApp': return [home, { screen: 'pvList' }];
     case 'cvApp': return [home, { screen: 'cvList' }];
+    case 'gtApp': return [home, { screen: 'gtList' }];
+    case 'vcApp': return [home, { screen: 'vcList' }];
     default: return [];
   }
 }
@@ -8667,6 +8988,8 @@ function navSyncIds(){
   if (s === 'bacApp') info.bacId = bacCurrentProjectId;
   if (s === 'pvApp') info.pvId = pvCurrentProjectId;
   if (s === 'cvApp') info.cvId = cvCurrentProjectId;
+  if (s === 'gtApp') info.gtId = gtCurrentProjectId;
+  if (s === 'vcApp') info.vcId = vcCurrentProjectId;
   if (navSame(navCurrent, navInfo(info))) return;
   const oldProject = navCurrent.projectId;
   if (oldProject && info.projectId && oldProject !== info.projectId){
@@ -8702,6 +9025,16 @@ function navApply(st){
       case 'cvApp':
         if (st.cvId && getSavedCvProjects().some(p => p.id === st.cvId)) loadCvProject(st.cvId);
         else showCvList();
+        break;
+      case 'gtList': showGtList(); break;
+      case 'gtApp':
+        if (st.gtId && getSavedGtProjects().some(p => p.id === st.gtId)) loadGtProject(st.gtId);
+        else showGtList();
+        break;
+      case 'vcList': showVcList(); break;
+      case 'vcApp':
+        if (st.vcId && getSavedVcProjects().some(p => p.id === st.vcId)) loadVcProject(st.vcId);
+        else showVcList();
         break;
       case 'placeholder': showPlaceholder(st.titleKey || 'pieuvreTitle'); break;
       case 'project':
@@ -8796,6 +9129,10 @@ function hideAllViews(){
   document.getElementById('pv-app-view').style.display = 'none';
   document.getElementById('cv-list-view').style.display = 'none';
   document.getElementById('cv-app-view').style.display = 'none';
+  document.getElementById('gt-list-view').style.display = 'none';
+  document.getElementById('gt-app-view').style.display = 'none';
+  document.getElementById('vc-list-view').style.display = 'none';
+  document.getElementById('vc-app-view').style.display = 'none';
   document.getElementById('download-full-pdf-btn').style.display = 'none';
   document.getElementById('exit-produit-btn').style.display = 'none';
   updateReadonlyUi();
@@ -10086,6 +10423,42 @@ function showCvApp(){
   backTarget = 'cvList';
   navRecord({ screen: 'cvApp', cvId: cvCurrentProjectId });
   renderCvPreview();
+}
+
+function showGtList(){
+  hideAllViews();
+  document.getElementById('gt-list-view').style.display = 'block';
+  document.getElementById('back-to-home-btn').style.display = 'inline-block';
+  backTarget = 'home';
+  navRecord({ screen: 'gtList' });
+  renderGtList();
+}
+
+function showGtApp(){
+  hideAllViews();
+  document.getElementById('gt-app-view').style.display = 'block';
+  document.getElementById('back-to-home-btn').style.display = 'inline-block';
+  backTarget = 'gtList';
+  navRecord({ screen: 'gtApp', gtId: gtCurrentProjectId });
+  renderGtPreview();
+}
+
+function showVcList(){
+  hideAllViews();
+  document.getElementById('vc-list-view').style.display = 'block';
+  document.getElementById('back-to-home-btn').style.display = 'inline-block';
+  backTarget = 'home';
+  navRecord({ screen: 'vcList' });
+  renderVcList();
+}
+
+function showVcApp(){
+  hideAllViews();
+  document.getElementById('vc-app-view').style.display = 'block';
+  document.getElementById('back-to-home-btn').style.display = 'inline-block';
+  backTarget = 'vcList';
+  navRecord({ screen: 'vcApp', vcId: vcCurrentProjectId });
+  renderVcPreview();
 }
 
 function showBacApp(){
@@ -11738,6 +12111,889 @@ function renderCvList(){
 }
 
 // =============================================================================
+// OUTILS ÉTUDIANT : PIÈCES COMMUNES (Gantt, cycle en V)
+// Sauvegarde locale, liste des schémas, import / export JSON : même
+// fonctionnement que la bête à cornes, la pieuvre et le cycle de vie, factorisé
+// pour les outils ajoutés ensuite.
+// =============================================================================
+function toolGetSaved(key){
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e){
+    return [];
+  }
+}
+
+function toolSaveList(key, list){
+  try {
+    localStorage.setItem(key, JSON.stringify(list));
+  } catch (e){
+    alert(t('storageUnavailable'));
+  }
+}
+
+function toolNewId(prefix){
+  return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+function toolFlashSaved(btnId){
+  const btn = document.getElementById(btnId);
+  btn.textContent = t('savedConfirm');
+  setTimeout(() => { btn.textContent = t('saveBtn'); }, 1500);
+}
+
+function toolExportJson(proj, data){
+  const out = { title: proj.title || '', data };
+  const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = sanitizeFilename(proj.title || t('untitledProject')) + '.json';
+  a.click();
+}
+
+// cfg: { key, idPrefix, isValid(data), sanitize(data), onDone() }
+function toolImportJson(file, cfg){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed || typeof parsed.data !== 'object' || !parsed.data || !cfg.isValid(parsed.data)) throw new Error('invalid');
+      const list = toolGetSaved(cfg.key);
+      list.push({ id: toolNewId(cfg.idPrefix), title: String(parsed.title || ''), data: cfg.sanitize(parsed.data), updatedAt: Date.now() });
+      toolSaveList(cfg.key, list);
+      cfg.onDone();
+    } catch (e){
+      alert(t('importInvalidFile'));
+    }
+  };
+  reader.onerror = () => alert(t('cannotReadFile'));
+  reader.readAsText(file);
+}
+
+// cfg: { gridId, fileInputId, newTitleKey, key, onNew(), onOpen(id), onExport(proj), onChange() }
+function toolRenderList(cfg){
+  const grid = document.getElementById(cfg.gridId);
+  grid.innerHTML = '';
+  const onKey = fn => e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fn(); } };
+
+  const newTile = document.createElement('div');
+  newTile.className = 'list-tile list-tile-new';
+  newTile.setAttribute('role', 'button');
+  newTile.tabIndex = 0;
+  newTile.textContent = '+';
+  newTile.title = t(cfg.newTitleKey);
+  newTile.addEventListener('click', cfg.onNew);
+  newTile.addEventListener('keydown', onKey(cfg.onNew));
+  grid.appendChild(newTile);
+
+  const pickFile = () => document.getElementById(cfg.fileInputId).click();
+  const importTile = document.createElement('div');
+  importTile.className = 'list-tile list-tile-new';
+  importTile.style.flexDirection = 'column';
+  importTile.setAttribute('role', 'button');
+  importTile.tabIndex = 0;
+  importTile.title = t('importProjectBtn');
+  const importIcon = document.createElement('div');
+  importIcon.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>';
+  const importLabel = document.createElement('div');
+  importLabel.style.cssText = 'font-size:11px; margin-top:6px; text-transform:uppercase; letter-spacing:0.04em;';
+  importLabel.textContent = t('importProjectBtn');
+  importTile.appendChild(importIcon);
+  importTile.appendChild(importLabel);
+  importTile.addEventListener('click', pickFile);
+  importTile.addEventListener('keydown', onKey(pickFile));
+  grid.appendChild(importTile);
+
+  const list = toolGetSaved(cfg.key).slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  list.forEach(proj => {
+    const tile = document.createElement('div');
+    tile.className = 'list-tile';
+    tile.setAttribute('role', 'button');
+    tile.tabIndex = 0;
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'list-tile-del';
+    delBtn.textContent = '×';
+    delBtn.title = t('deleteRowTitle');
+    delBtn.addEventListener('click', async e => {
+      e.stopPropagation();
+      const ok = await showConfirmModal(t('confirmDeleteProject'));
+      if (!ok) return;
+      toolSaveList(cfg.key, toolGetSaved(cfg.key).filter(p => p.id !== proj.id));
+      cfg.onChange();
+    });
+
+    const titleEl = document.createElement('div');
+    titleEl.className = 'list-tile-title';
+    titleEl.textContent = (proj.title && proj.title.trim() !== '') ? proj.title : t('untitledProject');
+
+    const metaEl = document.createElement('div');
+    metaEl.className = 'list-tile-meta';
+    if (proj.updatedAt) metaEl.textContent = new Date(proj.updatedAt).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'en-US');
+
+    const exportLink = document.createElement('div');
+    exportLink.className = 'list-tile-export';
+    exportLink.textContent = t('exportBtn');
+    exportLink.addEventListener('click', e => { e.stopPropagation(); cfg.onExport(proj); });
+
+    tile.appendChild(delBtn);
+    tile.appendChild(titleEl);
+    tile.appendChild(metaEl);
+    tile.appendChild(exportLink);
+    const open = () => cfg.onOpen(proj.id);
+    tile.addEventListener('click', open);
+    tile.addEventListener('keydown', onKey(open));
+    grid.appendChild(tile);
+  });
+}
+
+// Drag handle that reorders `list` (an array) by dropping on another row.
+// rowsOf(idx) gives the table rows of item idx (first and last are used for
+// the drop position), onMoved() re-renders.
+function toolMakeDragHandle(state, idx, rowsOf, body, list, onMoved, onCancel){
+  const handle = document.createElement('span');
+  handle.className = 'drag-handle';
+  handle.title = t('dragHandleTitle');
+  handle.draggable = true;
+  handle.innerHTML = '<span></span><span></span><span></span>';
+  const rows = rowsOf(idx);
+  handle.addEventListener('dragstart', e => {
+    state.dragged = idx;
+    rows.forEach(r => r.classList.add('dragging'));
+    e.dataTransfer.effectAllowed = 'move';
+    try { e.dataTransfer.setData('text/plain', String(idx)); } catch (_) {}
+  });
+  handle.addEventListener('dragend', () => {
+    state.dragged = null;
+    rows.forEach(r => r.classList.remove('dragging'));
+    body.querySelectorAll('tr').forEach(r => r.classList.remove('drag-over-top', 'drag-over-bottom'));
+  });
+  const first = rows[0], last = rows[rows.length - 1];
+  const below = e => e.clientY > (first.getBoundingClientRect().top + last.getBoundingClientRect().bottom) / 2;
+  rows.forEach(row => {
+    row.addEventListener('dragover', e => {
+      if (state.dragged === null) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      const b = below(e);
+      first.classList.toggle('drag-over-top', !b);
+      last.classList.toggle('drag-over-bottom', b);
+    });
+    row.addEventListener('dragleave', () => { first.classList.remove('drag-over-top'); last.classList.remove('drag-over-bottom'); });
+    row.addEventListener('drop', e => {
+      if (state.dragged === null) return;
+      e.preventDefault();
+      const from = state.dragged;
+      let to = idx + (below(e) ? 1 : 0);
+      if (from < to) to--;
+      state.dragged = null;
+      if (from === to){ onCancel(); return; }
+      const [moved] = list.splice(from, 1);
+      list.splice(to, 0, moved);
+      onMoved();
+    });
+  });
+  return handle;
+}
+
+// Text cut to one line of about `maxW` px, with an ellipsis.
+function toolClipText(text, maxW, fontSize){
+  const max = Math.max(2, Math.floor(maxW / (fontSize * 0.56)));
+  return text.length > max ? text.slice(0, max - 1) + '…' : text;
+}
+
+// =============================================================================
+// DIAGRAMME DE GANTT
+// Planning du projet : chaque tâche a une date de début et une durée en jours
+// calendaires, ou suit une autre tâche (elle commence le jour où celle-ci se
+// termine). Durée 0 = jalon. L'échelle (jours, semaines ou mois) s'adapte à la
+// durée totale du projet.
+// =============================================================================
+const GT_MIN_TASKS = 1;
+const GT_MAX_TASKS = 40;
+const GT_MAX_DURATION = 3650;
+const GT_DAY_MS = 86400000;
+const GT_STORAGE_KEY = 'gantt_projects';
+let gtCurrentProjectId = null;
+let gtLastSavedSnapshot = null;
+let gtTasks = [];  // [{ id, name, start: 'YYYY-MM-DD', duration, after }]
+let gtOptions = { today: true };
+const gtDragState = { dragged: null };
+
+// Dates are handled as whole UTC day numbers, so summer time never shifts a day.
+function gtDayNum(s){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+  if (!m) return null;
+  const n = Date.UTC(+m[1], +m[2] - 1, +m[3]) / GT_DAY_MS;
+  return isFinite(n) ? n : null;
+}
+function gtFmt(n){ return new Date(n * GT_DAY_MS).toISOString().slice(0, 10); }
+function gtTodayNum(){ const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / GT_DAY_MS; }
+function gtDate(n){ return new Date(n * GT_DAY_MS); }
+function gtShortDate(n){ const d = gtDate(n); return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0'); }
+
+function gtExampleTasks(){
+  const start = gtFmt(gtTodayNum());
+  const durations = [5, 7, 10, 10, 5, 0];
+  return durations.map((duration, i) => ({ id: 't' + (i + 1), name: t('gtTask' + (i + 1)), start, duration, after: i ? 't' + i : '' }));
+}
+
+function gtTaskLabel(task, idx){
+  return task.name.trim() || t('gtTaskDefault').replace('{n}', String(idx + 1));
+}
+
+// Start and end day of every task. A task linked to another starts when that
+// one ends; a loop of links is cut where it closes.
+function gtSchedule(tasks){
+  const byId = new Map(tasks.map(x => [x.id, x]));
+  const out = new Map();
+  const fallback = gtTodayNum();
+  const calc = (task, seen) => {
+    if (out.has(task.id)) return out.get(task.id);
+    seen.add(task.id);
+    let start = gtDayNum(task.start);
+    if (start === null) start = fallback;
+    let linked = false;
+    const pred = task.after ? byId.get(task.after) : null;
+    if (pred && !seen.has(pred.id)){
+      start = calc(pred, seen).end;
+      linked = true;
+    }
+    const res = { start, end: start + task.duration, linked };
+    out.set(task.id, res);
+    return res;
+  };
+  tasks.forEach(x => calc(x, new Set()));
+  return out;
+}
+
+function getGtFormData(){
+  return {
+    tasks: gtTasks.map(x => ({ id: x.id, name: x.name, start: x.start, duration: x.duration, after: x.after })),
+    options: { today: !!gtOptions.today },
+  };
+}
+
+function getGtCurrentSnapshot(){
+  return JSON.stringify({ title: document.getElementById('gt-project-title').value.trim(), data: getGtFormData() });
+}
+
+function hasGtUnsavedChanges(){
+  return gtLastSavedSnapshot !== null && getGtCurrentSnapshot() !== gtLastSavedSnapshot;
+}
+
+function sanitizeGtData(raw){
+  const d = raw && typeof raw === 'object' ? raw : {};
+  const today = gtFmt(gtTodayNum());
+  const tasks = [];
+  (Array.isArray(d.tasks) ? d.tasks : []).slice(0, GT_MAX_TASKS).forEach(s => {
+    s = s && typeof s === 'object' ? s : {};
+    let id = String(s.id || '');
+    if (!id || tasks.some(x => x.id === id)) id = pvNextId(tasks, 't');
+    const dur = Math.round(Number(s.duration));
+    tasks.push({
+      id,
+      name: String(s.name || '').slice(0, 120),
+      start: gtDayNum(String(s.start || '')) === null ? today : String(s.start),
+      duration: isFinite(dur) ? Math.max(0, Math.min(GT_MAX_DURATION, dur)) : 1,
+      after: String(s.after || ''),
+    });
+  });
+  if (!tasks.length) tasks.push({ id: 't1', name: '', start: today, duration: 5, after: '' });
+  tasks.forEach(x => { if (x.after === x.id || !tasks.some(y => y.id === x.after)) x.after = ''; });
+  const o = d.options && typeof d.options === 'object' ? d.options : {};
+  return { tasks, options: { today: o.today !== false } };
+}
+
+// ---------- editor ----------
+// Inputs of the rendered rows, so typing a duration refreshes the computed
+// dates without rebuilding the table (which would lose the focus).
+let gtRowInputs = [];
+
+function gtRefreshComputed(){
+  const sched = gtSchedule(gtTasks);
+  gtRowInputs.forEach(({ task, start, after }) => {
+    const s = sched.get(task.id);
+    start.disabled = s.linked;
+    if (s.linked) start.value = gtFmt(s.start);
+    // predecessor names may have changed
+    after.innerHTML = '';
+    after.appendChild(new Option(t('gtAfterNone'), ''));
+    // a task cannot follow itself, nor a task that already depends on it
+    const blocked = new Set([task.id]);
+    let grew = true;
+    while (grew){
+      grew = false;
+      gtTasks.forEach(o => { if (!blocked.has(o.id) && blocked.has(o.after)){ blocked.add(o.id); grew = true; } });
+    }
+    gtTasks.forEach((o, j) => { if (!blocked.has(o.id)) after.appendChild(new Option((j + 1) + '. ' + gtTaskLabel(o, j), o.id)); });
+    after.value = task.after;
+  });
+  renderGtPreview();
+}
+
+function renderGtTasks(){
+  const body = document.getElementById('gt-tasks-body');
+  body.innerHTML = '';
+  gtRowInputs = [];
+  const canDelete = gtTasks.length > GT_MIN_TASKS;
+  gtTasks.forEach((task, idx) => {
+    const tr = document.createElement('tr');
+    const tdDrag = document.createElement('td');
+    tdDrag.className = 'drag-col';
+    tdDrag.appendChild(toolMakeDragHandle(gtDragState, idx, () => [tr], body, gtTasks, renderGtAll, renderGtTasks));
+
+    const tdN = document.createElement('td');
+    tdN.textContent = String(idx + 1);
+    tdN.style.cssText = 'font-weight:600; color:' + CV_COLORS[idx % CV_COLORS.length].stroke + ';';
+
+    const tdName = document.createElement('td');
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.value = task.name;
+    nameInput.placeholder = t('gtTaskPlaceholder');
+    nameInput.addEventListener('input', () => { task.name = nameInput.value; gtRefreshComputed(); });
+    tdName.appendChild(nameInput);
+
+    const tdStart = document.createElement('td');
+    const startInput = document.createElement('input');
+    startInput.type = 'date';
+    startInput.value = task.start;
+    startInput.addEventListener('change', () => {
+      if (gtDayNum(startInput.value) === null) return;
+      task.start = startInput.value;
+      gtRefreshComputed();
+    });
+    tdStart.appendChild(startInput);
+
+    const tdDur = document.createElement('td');
+    const durInput = document.createElement('input');
+    durInput.type = 'number';
+    durInput.min = '0';
+    durInput.max = String(GT_MAX_DURATION);
+    durInput.step = '1';
+    durInput.value = String(task.duration);
+    durInput.addEventListener('input', () => {
+      const v = Math.round(Number(durInput.value));
+      if (durInput.value === '' || !isFinite(v)) return;
+      task.duration = Math.max(0, Math.min(GT_MAX_DURATION, v));
+      gtRefreshComputed();
+    });
+    durInput.addEventListener('change', () => { durInput.value = String(task.duration); });
+    tdDur.appendChild(durInput);
+
+    const tdAfter = document.createElement('td');
+    const afterSel = document.createElement('select');
+    afterSel.addEventListener('change', () => {
+      // unlinking keeps the task where it was drawn
+      if (!afterSel.value) task.start = gtFmt(gtSchedule(gtTasks).get(task.id).start);
+      task.after = afterSel.value;
+      gtRefreshComputed();
+    });
+    tdAfter.appendChild(afterSel);
+
+    const tdDel = document.createElement('td');
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'del-btn';
+    del.textContent = '✕';
+    del.title = canDelete ? t('deleteRowTitle') : t('gtMinTasks');
+    del.disabled = !canDelete;
+    if (!canDelete) del.style.opacity = '0.3';
+    del.addEventListener('click', () => {
+      if (gtTasks.length <= GT_MIN_TASKS) return;
+      const sched = gtSchedule(gtTasks);
+      gtTasks.forEach(o => { if (o.after === task.id){ o.after = ''; o.start = gtFmt(sched.get(o.id).start); } });
+      gtTasks = gtTasks.filter(o => o.id !== task.id);
+      renderGtAll();
+    });
+    tdDel.appendChild(del);
+
+    [tdDrag, tdN, tdName, tdStart, tdDur, tdAfter, tdDel].forEach(td => tr.appendChild(td));
+    body.appendChild(tr);
+    gtRowInputs.push({ task, start: startInput, after: afterSel });
+  });
+  const full = gtTasks.length >= GT_MAX_TASKS;
+  document.getElementById('gt-add-task').disabled = full;
+  document.getElementById('gt-tasks-hint').textContent = full ? t('gtMaxTasks') : '';
+}
+
+function renderGtAll(){
+  renderGtTasks();
+  document.getElementById('gt-show-today').checked = !!gtOptions.today;
+  gtRefreshComputed();
+}
+
+function gtAddTask(){
+  if (gtTasks.length >= GT_MAX_TASKS) return;
+  // a new task follows the last one by default
+  const last = gtTasks[gtTasks.length - 1];
+  const start = last ? gtFmt(gtSchedule(gtTasks).get(last.id).end) : gtFmt(gtTodayNum());
+  gtTasks.push({ id: pvNextId(gtTasks, 't'), name: '', start, duration: 5, after: last ? last.id : '' });
+  renderGtAll();
+  const inputs = document.querySelectorAll('#gt-tasks-body input[type="text"]');
+  if (inputs.length) inputs[inputs.length - 1].focus();
+}
+
+// ---------- SVG ----------
+// Small arrow along a polyline (dependency links).
+function gtArrow(pts, color){
+  const end = pts[pts.length - 1], prev = pts[pts.length - 2];
+  const dx = end.x - prev.x, dy = end.y - prev.y, dl = Math.hypot(dx, dy) || 1;
+  const ux = dx / dl, uy = dy / dl, AL = 7, AW = 3.6;
+  const base = { x: end.x - ux * AL, y: end.y - uy * AL };
+  const line = pts.slice(0, -1).concat([base]);
+  const f = v => v.toFixed(1);
+  let out = `<path d="M ${line.map(p => f(p.x) + ' ' + f(p.y)).join(' L ')}" fill="none" stroke="${color}" stroke-width="1.4" stroke-linejoin="round" />`;
+  out += `<path d="M ${f(end.x)} ${f(end.y)} L ${f(base.x - uy * AW)} ${f(base.y + ux * AW)} L ${f(base.x + uy * AW)} ${f(base.y - ux * AW)} Z" fill="${color}" />`;
+  return out;
+}
+
+function buildGanttSvg(data, scale, useForeignObject, includeBackground){
+  if (includeBackground === undefined) includeBackground = true;
+  const tasks = (data.tasks || []).slice(0, GT_MAX_TASKS);
+  const opts = data.options || {};
+  const sched = gtSchedule(tasks);
+  const n = tasks.length;
+  const todayN = gtTodayNum();
+  const locale = currentLang === 'fr' ? 'fr-FR' : 'en-US';
+
+  let d0 = Infinity, d1 = -Infinity;
+  tasks.forEach(x => { const s = sched.get(x.id); d0 = Math.min(d0, s.start); d1 = Math.max(d1, s.end); });
+  if (!isFinite(d0)){ d0 = todayN; d1 = todayN + 7; }
+  const span = Math.max(7, d1 - d0);
+  // scale: days (number of each day), weeks (date of each Monday) or months only
+  const ppd = span <= 31 ? 28 : span <= 70 ? 16 : span <= 200 ? 6 : Math.max(1.6, 1100 / span);
+  const mode = ppd >= 14 ? 'day' : ppd * 7 >= 34 ? 'week' : 'month';
+  const dow = n => (gtDate(n).getUTCDay() + 6) % 7;  // 0 = Monday
+  const monthStart = n => { const d = gtDate(n); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) / GT_DAY_MS; };
+  const nextMonth = n => { const d = gtDate(n); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) / GT_DAY_MS; };
+  if (mode === 'day'){ d1 = Math.max(d1, d0 + 7) + 1; }
+  else if (mode === 'week'){ d0 -= dow(d0); d1 = Math.max(d1 + 1, d0 + 7); d1 += (7 - (d1 - d0) % 7) % 7; }
+  else { d0 = monthStart(d0); d1 = nextMonth(Math.max(d1, d0 + 1)); }
+
+  const LW = 230, RH = 32, H1 = 24, H2 = mode === 'month' ? 0 : 22, HH = H1 + H2;
+  const ROWS_H = Math.max(1, n) * RH;
+  const FOOT = opts.today ? 22 : 6;
+  const chartW = (d1 - d0) * ppd;
+  const W = Math.round(LW + chartW + 64), H = HH + ROWS_H + FOOT;
+  const X = day => LW + (day - d0) * ppd;
+  const rowY = i => HH + i * RH;
+  const font = 'font-family="Arial, sans-serif"';
+  let svg = '';
+
+  // body: alternate rows, week-ends (day scale), grid lines
+  for (let i = 0; i < n; i++) if (i % 2) svg += `<rect x="0" y="${rowY(i)}" width="${W}" height="${RH}" fill="#f5f7f9" />`;
+  if (mode === 'day'){
+    for (let day = d0; day < d1; day++){
+      if (dow(day) >= 5) svg += `<rect x="${X(day)}" y="${HH}" width="${ppd}" height="${ROWS_H}" fill="#e9edf1" opacity="0.75" />`;
+    }
+  }
+  svg += `<rect x="0" y="0" width="${W}" height="${HH}" fill="#eef2f6" />`;
+  if (mode === 'day'){
+    for (let day = d0; day < d1; day++){
+      const x = X(day);
+      svg += `<line x1="${x}" y1="${H1}" x2="${x}" y2="${HH + ROWS_H}" stroke="#dde3e9" stroke-width="1" />`;
+      svg += `<text x="${x + ppd / 2}" y="${H1 + H2 / 2}" font-size="${ppd >= 24 ? 11 : 9.5}" ${font} fill="${dow(day) >= 5 ? '#8a929a' : '#3c454e'}" text-anchor="middle" dominant-baseline="central">${gtDate(day).getUTCDate()}</text>`;
+    }
+  } else if (mode === 'week'){
+    for (let day = d0; day < d1; day += 7){
+      const x = X(day);
+      svg += `<line x1="${x}" y1="${H1}" x2="${x}" y2="${HH + ROWS_H}" stroke="#dde3e9" stroke-width="1" />`;
+      svg += `<text x="${x + 3}" y="${H1 + H2 / 2}" font-size="10" ${font} fill="#3c454e" dominant-baseline="central">${gtShortDate(day)}</text>`;
+    }
+  }
+  // months: boundaries over the whole height, name centred in the header
+  for (let m = monthStart(d0); m < d1; m = nextMonth(m)){
+    const a = Math.max(m, d0), b = Math.min(nextMonth(m), d1);
+    const xa = X(a), w = (b - a) * ppd;
+    if (m >= d0) svg += `<line x1="${xa}" y1="0" x2="${xa}" y2="${HH + ROWS_H}" stroke="#b9c2cb" stroke-width="1.2" />`;
+    const date = gtDate(m);
+    let label = '';
+    if (w >= 110) label = date.toLocaleDateString(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    else if (w >= 64) label = date.toLocaleDateString(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+    else if (w >= 34) label = String(date.getUTCMonth() + 1).padStart(2, '0') + '/' + String(date.getUTCFullYear()).slice(2);
+    if (label) svg += `<text x="${xa + w / 2}" y="${H1 / 2}" font-size="11.5" font-weight="bold" ${font} fill="#2b333b" text-anchor="middle" dominant-baseline="central">${escapeHtml(label)}</text>`;
+  }
+  svg += `<line x1="0" y1="${HH}" x2="${W}" y2="${HH}" stroke="#b9c2cb" stroke-width="1.2" />`;
+  if (H2) svg += `<line x1="${LW}" y1="${H1}" x2="${W}" y2="${H1}" stroke="#d3dae1" stroke-width="1" />`;
+  svg += `<line x1="${LW}" y1="0" x2="${LW}" y2="${HH + ROWS_H}" stroke="#8a929a" stroke-width="1.4" />`;
+  svg += `<text x="12" y="${HH / 2}" font-size="12" font-weight="bold" ${font} fill="#2b333b" dominant-baseline="central">${escapeHtml(t('gtLabelHeader'))}</text>`;
+
+  // task names
+  tasks.forEach((x, i) => {
+    const c = CV_COLORS[i % CV_COLORS.length];
+    const y = rowY(i) + RH / 2;
+    svg += `<text x="12" y="${y}" font-size="12" font-weight="bold" ${font} fill="${c.stroke}" dominant-baseline="central">${i + 1}</text>`;
+    svg += `<text x="34" y="${y}" font-size="12.5" ${font} fill="#1c1c1c" dominant-baseline="central">${escapeHtml(toolClipText(gtTaskLabel(x, i), LW - 44, 12.5))}</text>`;
+  });
+
+  // dependency links, under the bars
+  const MH = 8;  // milestone half-size
+  tasks.forEach((x, i) => {
+    const s = sched.get(x.id);
+    if (!s.linked) return;
+    const pi = tasks.findIndex(o => o.id === x.after);
+    const p = sched.get(x.after);
+    const yt = rowY(i) + RH / 2;
+    // leaves from under the end of the predecessor (its duration label stays
+    // clear), arrives on the left of the task
+    const pBar = tasks[pi].duration * ppd;
+    const x0 = tasks[pi].duration === 0 ? X(p.end) : X(p.end) - Math.min(10, pBar / 2);
+    const dir = pi < i ? 1 : -1;  // predecessor above or below
+    const half = tasks[pi].duration === 0 ? MH : 9;
+    const y0 = rowY(pi) + RH / 2 + dir * half;
+    const xs = X(s.start) - (x.duration === 0 ? MH : 0);
+    let pts;
+    if (xs - x0 >= 10) pts = [{ x: x0, y: y0 }, { x: x0, y: yt }, { x: xs, y: yt }];
+    else {
+      const ym = rowY(pi) + RH / 2 + dir * RH / 2;
+      pts = [{ x: x0, y: y0 }, { x: x0, y: ym }, { x: xs - 14, y: ym }, { x: xs - 14, y: yt }, { x: xs, y: yt }];
+    }
+    svg += gtArrow(pts, '#5b6670');
+  });
+
+  // bars and milestones, with the duration (or the date) on the right
+  tasks.forEach((x, i) => {
+    const c = CV_COLORS[i % CV_COLORS.length];
+    const s = sched.get(x.id);
+    const y = rowY(i) + RH / 2;
+    if (x.duration === 0){
+      const cx = X(s.start);
+      svg += `<path d="M ${cx} ${y - MH} L ${cx + MH} ${y} L ${cx} ${y + MH} L ${cx - MH} ${y} Z" fill="${c.stroke}" stroke="${c.stroke}" stroke-width="1.5" stroke-linejoin="round" />`;
+      svg += `<text x="${cx + MH + 5}" y="${y}" font-size="11" ${font} fill="#5b6670" dominant-baseline="central">${gtShortDate(s.start)}</text>`;
+    } else {
+      const xa = X(s.start), w = Math.max(3, x.duration * ppd);
+      svg += `<rect x="${xa}" y="${y - 9}" width="${w}" height="18" rx="4" fill="${c.fill}" stroke="${c.stroke}" stroke-width="1.8" />`;
+      svg += `<text x="${xa + w + 5}" y="${y}" font-size="11" ${font} fill="#5b6670" dominant-baseline="central">${escapeHtml(t('gtDaysShort').replace('{n}', String(x.duration)))}</text>`;
+    }
+  });
+
+  // today
+  if (opts.today && todayN >= d0 && todayN < d1){
+    const xt = X(todayN) + Math.min(ppd / 2, 6);
+    svg += `<line x1="${xt}" y1="${HH}" x2="${xt}" y2="${HH + ROWS_H + 4}" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="5 3" />`;
+    svg += `<text x="${xt}" y="${HH + ROWS_H + 13}" font-size="10.5" font-weight="bold" ${font} fill="#C0392B" text-anchor="middle" dominant-baseline="central">${escapeHtml(t('gtToday'))}</text>`;
+  }
+
+  let out = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * scale}" height="${H * scale}" viewBox="0 0 ${W} ${H}">`;
+  if (includeBackground) out += `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff" />`;
+  out += svg + `</svg>`;
+  return { svg: out, width: W * scale, height: H * scale };
+}
+
+function renderGtPreview(){
+  const wrap = document.getElementById('gt-preview-svg-wrap');
+  if (!wrap) return;
+  const data = getGtFormData();
+  const natural = buildGanttSvg(data, 1);
+  const availW = wrap.clientWidth > 40 ? wrap.clientWidth - 24 : 900;
+  // a long project stays readable: below 60 % the preview scrolls instead
+  const scale = Math.max(0.6, Math.min(1.4, availW / Math.max(1, natural.width)));
+  wrap.innerHTML = buildGanttSvg(data, scale).svg;
+}
+
+// ---------- storage ----------
+function getSavedGtProjects(){ return toolGetSaved(GT_STORAGE_KEY); }
+
+function saveGtCurrentProject(){
+  const list = getSavedGtProjects();
+  const title = document.getElementById('gt-project-title').value.trim();
+  if (!gtCurrentProjectId) gtCurrentProjectId = toolNewId('g');
+  const entry = { id: gtCurrentProjectId, title, data: getGtFormData(), updatedAt: Date.now() };
+  const idx = list.findIndex(p => p.id === gtCurrentProjectId);
+  if (idx === -1) list.push(entry); else list[idx] = entry;
+  toolSaveList(GT_STORAGE_KEY, list);
+  gtLastSavedSnapshot = getGtCurrentSnapshot();
+  navSyncIds();
+  toolFlashSaved('gt-save-project-btn');
+}
+
+function gtApplyData(title, rawData){
+  const data = sanitizeGtData(rawData);
+  document.getElementById('gt-project-title').value = title || '';
+  gtTasks = data.tasks;
+  gtOptions = data.options;
+  renderGtAll();
+  gtLastSavedSnapshot = getGtCurrentSnapshot();
+}
+
+function resetToNewGt(){
+  gtCurrentProjectId = null;
+  gtApplyData('', { tasks: gtExampleTasks(), options: { today: true } });
+  showGtApp();
+}
+
+function loadGtProject(id){
+  const proj = getSavedGtProjects().find(p => p.id === id);
+  if (!proj) return;
+  gtCurrentProjectId = id;
+  gtApplyData(proj.title || '', proj.data);
+  showGtApp();
+}
+
+function renderGtList(){
+  toolRenderList({
+    gridId: 'gt-list-view-grid', fileInputId: 'gt-import-project-file', newTitleKey: 'newGtBtn', key: GT_STORAGE_KEY,
+    onNew: resetToNewGt, onOpen: loadGtProject, onChange: renderGtList,
+    onExport: proj => toolExportJson(proj, sanitizeGtData(proj.data)),
+  });
+}
+
+// =============================================================================
+// CYCLE EN V
+// Les étapes de conception descendent la branche gauche, la réalisation est à
+// la pointe, et les étapes de test remontent la branche droite ; chaque étape
+// de test est au niveau de l'étape de conception qu'elle vérifie, reliée à
+// elle par des pointillés.
+// =============================================================================
+const VC_MIN_LEVELS = 1;
+const VC_MAX_LEVELS = 6;
+const VC_STORAGE_KEY = 'cycle_v_projects';
+// one colour per level, the same on both branches
+const VC_COLORS = [1, 3, 4, 5, 6, 0].map(i => CV_COLORS[i]);
+const VC_BOTTOM_COLOR = { fill: '#FFF1C2', stroke: '#B7950B' };
+let vcCurrentProjectId = null;
+let vcLastSavedSnapshot = null;
+let vcLevels = [];  // [{ id, left, right }]
+const vcDragState = { dragged: null };
+
+function vcClassicLevels(){
+  return [1, 2, 3, 4].map(i => ({ id: 'l' + i, left: t('vcLeft' + i), right: t('vcRight' + i) }));
+}
+
+function getVcFormData(){
+  return {
+    levels: vcLevels.map(l => ({ id: l.id, left: l.left, right: l.right })),
+    bottom: document.getElementById('vc-bottom').value,
+    leftTitle: document.getElementById('vc-left-title').value,
+    rightTitle: document.getElementById('vc-right-title').value,
+    links: document.getElementById('vc-links').checked,
+  };
+}
+
+function getVcCurrentSnapshot(){
+  return JSON.stringify({ title: document.getElementById('vc-project-title').value.trim(), data: getVcFormData() });
+}
+
+function hasVcUnsavedChanges(){
+  return vcLastSavedSnapshot !== null && getVcCurrentSnapshot() !== vcLastSavedSnapshot;
+}
+
+function sanitizeVcData(raw){
+  const d = raw && typeof raw === 'object' ? raw : {};
+  const levels = [];
+  (Array.isArray(d.levels) ? d.levels : []).slice(0, VC_MAX_LEVELS).forEach(s => {
+    s = s && typeof s === 'object' ? s : {};
+    let id = String(s.id || '');
+    if (!id || levels.some(x => x.id === id)) id = pvNextId(levels, 'l');
+    levels.push({ id, left: String(s.left || '').slice(0, 120), right: String(s.right || '').slice(0, 120) });
+  });
+  while (levels.length < VC_MIN_LEVELS) levels.push({ id: pvNextId(levels, 'l'), left: '', right: '' });
+  return {
+    levels,
+    bottom: String(d.bottom || '').slice(0, 120),
+    leftTitle: String(d.leftTitle || '').slice(0, 80),
+    rightTitle: String(d.rightTitle || '').slice(0, 80),
+    links: d.links !== false,
+  };
+}
+
+// ---------- editor ----------
+function renderVcLevels(){
+  const body = document.getElementById('vc-levels-body');
+  body.innerHTML = '';
+  const canDelete = vcLevels.length > VC_MIN_LEVELS;
+  vcLevels.forEach((lv, idx) => {
+    const tr = document.createElement('tr');
+    const tdDrag = document.createElement('td');
+    tdDrag.className = 'drag-col';
+    tdDrag.appendChild(toolMakeDragHandle(vcDragState, idx, () => [tr], body, vcLevels, renderVcAll, renderVcLevels));
+
+    const tdN = document.createElement('td');
+    tdN.textContent = String(idx + 1);
+    tdN.style.cssText = 'font-weight:600; color:' + VC_COLORS[idx % VC_COLORS.length].stroke + ';';
+
+    const cell = (key, ph) => {
+      const td = document.createElement('td');
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.value = lv[key];
+      input.placeholder = t(ph);
+      input.addEventListener('input', () => { lv[key] = input.value; renderVcPreview(); });
+      td.appendChild(input);
+      return td;
+    };
+
+    const tdDel = document.createElement('td');
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'del-btn';
+    del.textContent = '✕';
+    del.title = canDelete ? t('deleteRowTitle') : t('vcMinLevels');
+    del.disabled = !canDelete;
+    if (!canDelete) del.style.opacity = '0.3';
+    del.addEventListener('click', () => {
+      if (vcLevels.length <= VC_MIN_LEVELS) return;
+      vcLevels = vcLevels.filter(x => x.id !== lv.id);
+      renderVcAll();
+    });
+    tdDel.appendChild(del);
+
+    [tdDrag, tdN, cell('left', 'vcLeftPlaceholder'), cell('right', 'vcRightPlaceholder'), tdDel].forEach(td => tr.appendChild(td));
+    body.appendChild(tr);
+  });
+  const full = vcLevels.length >= VC_MAX_LEVELS;
+  document.getElementById('vc-add-level').disabled = full;
+  document.getElementById('vc-levels-hint').textContent = full ? t('vcMaxLevels') : '';
+}
+
+function renderVcAll(){
+  renderVcLevels();
+  renderVcPreview();
+}
+
+function vcAddLevel(){
+  if (vcLevels.length >= VC_MAX_LEVELS) return;
+  vcLevels.push({ id: pvNextId(vcLevels, 'l'), left: '', right: '' });
+  renderVcAll();
+  const inputs = document.querySelectorAll('#vc-levels-body input');
+  if (inputs.length >= 2) inputs[inputs.length - 2].focus();
+}
+
+async function vcResetLevels(){
+  const ok = await showConfirmModal(t('vcConfirmResetLevels'));
+  if (!ok) return;
+  vcLevels = vcClassicLevels();
+  document.getElementById('vc-bottom').value = t('vcBottomDefault');
+  renderVcAll();
+}
+
+// ---------- SVG ----------
+function buildCycleEnVSvg(data, scale, useForeignObject, includeBackground){
+  if (useForeignObject === undefined) useForeignObject = true;
+  if (includeBackground === undefined) includeBackground = true;
+  const levels = (data.levels || []).slice(0, VC_MAX_LEVELS);
+  const n = Math.max(1, levels.length);
+  const BW = 160, BH = 52, SX = 106, SY = 84, M = 20;
+  const leftTitle = (data.leftTitle || '').trim(), rightTitle = (data.rightTitle || '').trim();
+  const TITLE_H = (leftTitle || rightTitle) ? 34 : 0;
+  const TOP = M + TITLE_H + BH / 2;
+  const W = 2 * (M + BW / 2 + n * SX);
+  const lc = i => ({ x: M + BW / 2 + i * SX, y: TOP + i * SY });
+  const rc = i => ({ x: W - (M + BW / 2 + i * SX), y: TOP + i * SY });
+  const bc = { x: W / 2, y: TOP + n * SY };
+  const H = Math.round(bc.y + BH / 2 + M);
+  const box = (c, g) => ({ x1: c.x - BW / 2 - g, x2: c.x + BW / 2 + g, y1: c.y - BH / 2 - g, y2: c.y + BH / 2 + g });
+  const noBox = { x1: 0, x2: 0, y1: 0, y2: 0 };
+  const line = (a, b) => { const pts = []; for (let k = 0; k <= 40; k++) pts.push({ x: a.x + (b.x - a.x) * k / 40, y: a.y + (b.y - a.y) * k / 40 }); return pts; };
+  const flow = (a, b) => cvArrowPath(line(a, b), box(a, 4), box(b, 4), '#5b6670', 2.4);
+  let svg = '';
+
+  // branch titles, above the top boxes
+  const title = (c, text, color) => text ? pvBoxText(c.x - BW / 2 - 20, M - 4, BW + 40, TITLE_H, text, 15, useForeignObject, true)
+    .replace(/color:#1c1c1c/, 'color:' + color).replace(/fill="#1c1c1c"/, `fill="${color}"`) : '';
+  svg += title(lc(0), leftTitle, '#2E6DA4');
+  svg += title(rc(0), rightTitle, '#2E8B57');
+
+  // dotted links between each design stage and its test
+  if (data.links){
+    for (let i = 0; i < levels.length; i++){
+      const a = lc(i), b = rc(i);
+      const xa = a.x + BW / 2 + 6, xb = b.x - BW / 2 - 6;
+      if (xb - xa < 30) continue;
+      const mid = { x: (xa + xb) / 2, y: a.y };
+      svg += cvArrowPath([mid, { x: xa, y: a.y }], noBox, noBox, '#8a929a', 1.8, '6 4');
+      svg += cvArrowPath([mid, { x: xb, y: a.y }], noBox, noBox, '#8a929a', 1.8, '6 4');
+    }
+  }
+
+  // the V: down the left branch, through the bottom, up the right branch
+  for (let i = 0; i < n - 1; i++) svg += flow(lc(i), lc(i + 1));
+  svg += flow(lc(n - 1), bc);
+  svg += flow(bc, rc(n - 1));
+  for (let i = n - 1; i > 0; i--) svg += flow(rc(i), rc(i - 1));
+
+  const drawBox = (c, text, col) => {
+    svg += `<rect x="${c.x - BW / 2}" y="${c.y - BH / 2}" width="${BW}" height="${BH}" rx="8" fill="${col.fill}" stroke="${col.stroke}" stroke-width="2" />`;
+    svg += pvBoxText(c.x - BW / 2 + 8, c.y - BH / 2 + 4, BW - 16, BH - 8, text || '', cvFitFont(text, BW - 16, BH - 8, 13), useForeignObject, true);
+  };
+  levels.forEach((lv, i) => {
+    const col = VC_COLORS[i % VC_COLORS.length];
+    drawBox(lc(i), lv.left, col);
+    drawBox(rc(i), lv.right, col);
+  });
+  drawBox(bc, data.bottom, VC_BOTTOM_COLOR);
+
+  let out = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * scale}" height="${H * scale}" viewBox="0 0 ${W} ${H}">`;
+  if (includeBackground) out += `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff" />`;
+  out += svg + `</svg>`;
+  return { svg: out, width: W * scale, height: H * scale };
+}
+
+function renderVcPreview(){
+  const wrap = document.getElementById('vc-preview-svg-wrap');
+  if (!wrap) return;
+  const data = getVcFormData();
+  const natural = buildCycleEnVSvg(data, 1);
+  const availW = wrap.clientWidth > 40 ? wrap.clientWidth - 24 : 520;
+  const scale = Math.max(0.4, Math.min(1.2, availW / Math.max(1, natural.width)));
+  wrap.innerHTML = buildCycleEnVSvg(data, scale).svg;
+}
+
+// ---------- storage ----------
+function getSavedVcProjects(){ return toolGetSaved(VC_STORAGE_KEY); }
+
+function saveVcCurrentProject(){
+  const list = getSavedVcProjects();
+  const title = document.getElementById('vc-project-title').value.trim();
+  if (!vcCurrentProjectId) vcCurrentProjectId = toolNewId('v');
+  const entry = { id: vcCurrentProjectId, title, data: getVcFormData(), updatedAt: Date.now() };
+  const idx = list.findIndex(p => p.id === vcCurrentProjectId);
+  if (idx === -1) list.push(entry); else list[idx] = entry;
+  toolSaveList(VC_STORAGE_KEY, list);
+  vcLastSavedSnapshot = getVcCurrentSnapshot();
+  navSyncIds();
+  toolFlashSaved('vc-save-project-btn');
+}
+
+function vcApplyData(title, rawData){
+  const data = sanitizeVcData(rawData);
+  document.getElementById('vc-project-title').value = title || '';
+  document.getElementById('vc-bottom').value = data.bottom;
+  document.getElementById('vc-left-title').value = data.leftTitle;
+  document.getElementById('vc-right-title').value = data.rightTitle;
+  document.getElementById('vc-links').checked = data.links;
+  vcLevels = data.levels;
+  renderVcAll();
+  vcLastSavedSnapshot = getVcCurrentSnapshot();
+}
+
+function resetToNewVc(){
+  vcCurrentProjectId = null;
+  vcApplyData('', { levels: vcClassicLevels(), bottom: t('vcBottomDefault'), leftTitle: t('vcLeftTitleDefault'), rightTitle: t('vcRightTitleDefault'), links: true });
+  showVcApp();
+}
+
+function loadVcProject(id){
+  const proj = getSavedVcProjects().find(p => p.id === id);
+  if (!proj) return;
+  vcCurrentProjectId = id;
+  vcApplyData(proj.title || '', proj.data);
+  showVcApp();
+}
+
+function renderVcList(){
+  toolRenderList({
+    gridId: 'vc-list-view-grid', fileInputId: 'vc-import-project-file', newTitleKey: 'newVcBtn', key: VC_STORAGE_KEY,
+    onNew: resetToNewVc, onOpen: loadVcProject, onChange: renderVcList,
+    onExport: proj => toolExportJson(proj, sanitizeVcData(proj.data)),
+  });
+}
+
+// =============================================================================
 // NAVIGATION GUARDS & MODALS
 // Intercepts navigation when there are unsaved changes (both nomenclature
 // and bête à cornes) and offers save/discard/cancel.
@@ -11804,6 +13060,18 @@ async function resolveUnsavedChangesBeforeLeaving(){
     const choice = await showUnsavedChangesModal();
     if (choice === 'cancel') return false;
     if (choice === 'save') saveCvCurrentProject();
+  }
+  const inGtApp = document.getElementById('gt-app-view').style.display !== 'none';
+  if (inGtApp && hasGtUnsavedChanges()){
+    const choice = await showUnsavedChangesModal();
+    if (choice === 'cancel') return false;
+    if (choice === 'save') saveGtCurrentProject();
+  }
+  const inVcApp = document.getElementById('vc-app-view').style.display !== 'none';
+  if (inVcApp && hasVcUnsavedChanges()){
+    const choice = await showUnsavedChangesModal();
+    if (choice === 'cancel') return false;
+    if (choice === 'save') saveVcCurrentProject();
   }
   return true;
 }
@@ -11946,6 +13214,14 @@ document.getElementById('go-to-pieuvre-btn').addEventListener('keydown', e => {
 document.getElementById('go-to-cycle-vie-btn').addEventListener('click', showCvList);
 document.getElementById('go-to-cycle-vie-btn').addEventListener('keydown', e => {
   if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); showCvList(); }
+});
+document.getElementById('go-to-gantt-btn').addEventListener('click', showGtList);
+document.getElementById('go-to-gantt-btn').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); showGtList(); }
+});
+document.getElementById('go-to-cycle-v-btn').addEventListener('click', showVcList);
+document.getElementById('go-to-cycle-v-btn').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); showVcList(); }
 });
 document.getElementById('back-to-home-btn').addEventListener('click', goHome);
 document.getElementById('back-prev-btn').addEventListener('click', () => { if (navIdx > 0) history.back(); });
@@ -12244,6 +13520,43 @@ document.getElementById('cv-download-png-btn').addEventListener('click', () => {
 document.getElementById('cv-download-pdf-btn').addEventListener('click', () => {
   const built = buildCycleVieSvg(getCvFormData(), 2, false);
   downloadSvgAsPdf(built.svg, built.width, built.height, cvExportName());
+});
+
+document.getElementById('gt-add-task').addEventListener('click', gtAddTask);
+document.getElementById('gt-show-today').addEventListener('change', e => { gtOptions.today = e.target.checked; renderGtPreview(); });
+document.getElementById('gt-save-project-btn').addEventListener('click', saveGtCurrentProject);
+document.getElementById('gt-import-project-file').addEventListener('change', e => {
+  const file = e.target.files && e.target.files[0];
+  if (file) toolImportJson(file, { key: GT_STORAGE_KEY, idPrefix: 'g', isValid: d => Array.isArray(d.tasks), sanitize: sanitizeGtData, onDone: renderGtList });
+  e.target.value = '';
+});
+
+document.getElementById('vc-add-level').addEventListener('click', vcAddLevel);
+document.getElementById('vc-reset-levels').addEventListener('click', vcResetLevels);
+['vc-bottom', 'vc-left-title', 'vc-right-title'].forEach(id => document.getElementById(id).addEventListener('input', renderVcPreview));
+document.getElementById('vc-links').addEventListener('change', renderVcPreview);
+document.getElementById('vc-save-project-btn').addEventListener('click', saveVcCurrentProject);
+document.getElementById('vc-import-project-file').addEventListener('change', e => {
+  const file = e.target.files && e.target.files[0];
+  if (file) toolImportJson(file, { key: VC_STORAGE_KEY, idPrefix: 'v', isValid: d => Array.isArray(d.levels), sanitize: sanitizeVcData, onDone: renderVcList });
+  e.target.value = '';
+});
+
+// JPEG / PNG détouré / PDF buttons of the Gantt and V-model tools
+[['gt', buildGanttSvg, getGtFormData, 'gantt'], ['vc', buildCycleEnVSvg, getVcFormData, 'cycle-en-v']].forEach(([p, build, getData, fallback]) => {
+  const name = () => sanitizeFilename(document.getElementById(p + '-project-title').value.trim() || fallback);
+  document.getElementById(p + '-download-btn').addEventListener('click', () => {
+    const built = build(getData(), 2, false);
+    downloadSvgAsJpeg(built.svg, built.width, built.height, name());
+  });
+  document.getElementById(p + '-download-png-btn').addEventListener('click', () => {
+    const built = build(getData(), 2, false, false);
+    downloadSvgAsPng(built.svg, built.width, built.height, name());
+  });
+  document.getElementById(p + '-download-pdf-btn').addEventListener('click', () => {
+    const built = build(getData(), 2, false);
+    downloadSvgAsPdf(built.svg, built.width, built.height, name());
+  });
 });
 
 document.getElementById('db-add-row').addEventListener('click', () => {
@@ -12973,12 +14286,16 @@ window.addEventListener('beforeunload', e => {
   const inBacEditor = document.getElementById('bac-app-view').style.display !== 'none';
   const inPvEditor = document.getElementById('pv-app-view').style.display !== 'none';
   const inCvEditor = document.getElementById('cv-app-view').style.display !== 'none';
+  const inGtEditor = document.getElementById('gt-app-view').style.display !== 'none';
+  const inVcEditor = document.getElementById('vc-app-view').style.display !== 'none';
 
   const unsaved = (inNomenclatureEditor && hasUnsavedChanges())
     || (inProjectView && hasUnsavedProjetChanges())
     || (inBacEditor && hasBacUnsavedChanges())
     || (inPvEditor && hasPvUnsavedChanges())
-    || (inCvEditor && hasCvUnsavedChanges());
+    || (inCvEditor && hasCvUnsavedChanges())
+    || (inGtEditor && hasGtUnsavedChanges())
+    || (inVcEditor && hasVcUnsavedChanges());
 
   if (unsaved){
     e.preventDefault();

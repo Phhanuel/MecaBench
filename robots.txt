@@ -1,10 +1,11 @@
 # MecaBench : https://mecabench.com
 #
 # Pages publiques : l'accueil, la page de confidentialité et l'entrée de
-# chaque outil (/nomenclature/, /bete-a-cornes/, /pieuvre/, /cycle-de-vie/).
+# chaque outil (/nomenclature/, /bete-a-cornes/, /pieuvre/, /cycle-de-vie/,
+# /gantt/, /cycle-en-v/).
 # Pas d'indexation des projets et schémas des utilisateurs
 # (/nomenclature/<projet>/…, /bete-a-cornes/<id>/, /pieuvre/<id>/,
-# /cycle-de-vie/<id>/),
+# /cycle-de-vie/<id>/, /gantt/<id>/, /cycle-en-v/<id>/),
 # de l'espace personnel (/espace/) ni des adresses /?p=… que 404.html
 # fabrique en redirigeant les adresses profondes vers l'appli, ni des
 # liens d'invitation /?join=….
@@ -16,10 +17,14 @@ Allow: /nomenclature/$
 Allow: /bete-a-cornes/$
 Allow: /pieuvre/$
 Allow: /cycle-de-vie/$
+Allow: /gantt/$
+Allow: /cycle-en-v/$
 Disallow: /nomenclature/*/
 Disallow: /bete-a-cornes/*/
 Disallow: /pieuvre/*/
 Disallow: /cycle-de-vie/*/
+Disallow: /gantt/*/
+Disallow: /cycle-en-v/*/
 Disallow: /espace/
 Disallow: /*?p=
 Disallow: /*?join=
